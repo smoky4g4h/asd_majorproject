@@ -1,3 +1,107 @@
+# SecureMeet
+
+A secure, invitation-only collaboration platform with real-time video meetings, persistent chat, task management, and organizational workspaces. Built for teams that need privacy, security, and professional reliability.
+
+## Tech Stack
+
+| Layer | Technology | Purpose |
+|-------|-----------|---------|
+| **Frontend** | Next.js 19 (App Router), React 19, TypeScript | UI and server-side rendering |
+| **Styling** | Tailwind CSS, DM Sans font | Responsive, accessible design |
+| **Video/Audio** | LiveKit Cloud (SFU) | HD video conferencing with screen sharing |
+| **Realtime Chat** | Supabase Realtime (WebSockets) | Instant message delivery |
+| **Database** | PostgreSQL via Supabase | Relational data with Row Level Security |
+| **Authentication** | Google OAuth 2.0 + PKCE | Verified identity with MFA support |
+| **Testing** | Vitest, Playwright | Unit, integration, and E2E tests |
+
+---
+
+## Features
+
+### Video Conferencing
+- Scheduled meetings with waiting room (host approval required)
+- Real-time audio/video with screen sharing
+- In-meeting chat alongside the call
+- Host controls: mute, remove participants, end meeting
+- Reconnection support with automatic rejoin
+
+### Persistent Messaging
+- Direct messages (DMs) between team members
+- Room-based chat linked to meetings
+- Message history with pagination
+- Edit and delete with revision control (prevents lost updates)
+- Send later functionality (scheduled messages)
+
+### Organization Workspaces
+- Multiple independent organizations per account
+- Role-based access: Platform Admin, Org Admin, Organizer, Member
+- Organization-specific calendars, meetings, and tasks
+- Directory view showing verified member info
+
+### Task Management
+- Kanban-style board (To-do, On-going, On Review, Done)
+- Assign tasks to multiple team members
+- Priority levels and due dates
+- Checklists and comments on tasks
+- Link tasks to specific meetings
+
+### Document Storage
+- Hierarchical folders with nesting
+- Create notes and documents inline
+- Share documents with reader/editor permissions
+- Favorite frequently used documents
+
+### Security
+- Google authentication with MFA enforcement for admins
+- Row Level Security (RLS) prevents cross-organization data leaks
+- Signed JWT tokens for LiveKit access
+- Webhook signature verification for provider events
+- Comprehensive audit logging
+
+---
+
+## Project Structure
+
+```
+securemeet/
+├── app/                    # Next.js App Router pages and API routes
+│   ├── api/                # Serverless API endpoints
+│   │   ├── auth/           # Authentication callbacks
+│   │   ├── chats/          # Messaging endpoints
+│   │   ├── invitations/    # Invitation management
+│   │   ├── meetings/       # Meeting lifecycle APIs
+│   │   ├── organizations/  # Organization CRUD
+│   │   ├── users/          # User management
+│   │   └── webhooks/       # LiveKit webhook handler
+│   └── [[...slug]]/        # Dynamic route handling
+├── components/             # React components
+│   ├── AuthScreen.tsx      # Login/authentication UI
+│   ├── ChatPanel.tsx       # Persistent chat interface
+│   ├── OrganizationSwitcher.tsx  # Multi-org navigation
+│   ├── ProductShell.tsx    # Main app layout
+│   ├── ReferenceCalendar.tsx    # Calendar component
+│   ├── TaskBoard.tsx       # Kanban board
+│   └── UserManagement.tsx  # Member administration
+├── lib/                    # Business logic libraries
+│   ├── auth/               # Session verification, MFA checks
+│   ├── authz/              # Authorization policies
+│   ├── meeting-media/      # LiveKit token generation, providers
+│   ├── messaging/          # Chat handlers, scheduled delivery
+│   └── supabase/           # Database clients (client/server/admin)
+├── supabase/migrations/    # SQL migrations (database schema)
+├── tests/                  # Test suites
+│   ├── e2e/                # Playwright browser tests
+│   └── *.test.ts           # Vitest unit/integration tests
+├── scripts/                # Utility scripts
+│   ├── media-worker.mjs    # Background job processor
+│   └── apply-*-release.mjs # Migration deployment helpers
+└── docs/                   # Documentation
+    ├── v2/                 # Implementation details
+    └── continuity/         # Project history and handoffs
+```
+
+
+
 # AICTE SecureMeet
 
 SecureMeet is an invitation-only collaboration application built with Next.js,
